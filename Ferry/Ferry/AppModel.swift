@@ -134,26 +134,14 @@ final class AppModel {
     /// Pure transfer stays fail-closed until its *runtime* guard is also true.
     private func configureVerifiedRouting(generation current: UUID) async {
         guard current == generation, let endpoint, let token else { return }
+        lastProfileRefresh = Date()
         transferRouteAvailable = false
         guard let capabilities = try? await client.capabilities(endpoint: endpoint, token: token),
               capabilities.permitsAssistantRouting,
               let snapshot = try? await client.assistantProfiles(endpoint: endpoint, token: token),
               !snapshot.profiles.isEmpty else { return }
 
-        // Never activate with missing/contradictory built-in identities.
-        let ids = Set(snapshot.profiles.map(\.id))
-        guard ids.count == snapshot.profiles.count,
-              AssistantStore.builtIn.allSatisfy({ expected in
-                  snapshot.profiles.contains(where: {
-                      $0.id == expected.id && $0.routeName == expected.name && !$0.deleted
-                  })
-              }), current == generation else { return }
-
-        assistantStore.adoptServerProfiles(snapshot.profiles)
-        invalidateTranscriptCache()
-        verifiedRouteNamesByID = Dictionary(uniqueKeysWithValues:
-            snapshot.profiles.map { ($0.id, $0.routeName) })
-        lastProfileRefresh = Date()
+        guard current == generation, applyProfiles(snapshot) else { return }
         transferRouteAvailable = capabilities.permitsIsolatedTransfer
         routeIsolationEnabled = true
     }
@@ -173,18 +161,30 @@ final class AppModel {
         if !force, let lastProfileRefresh,
            Date().timeIntervalSince(lastProfileRefresh) < 12 { return }
         lastProfileRefresh = Date()
-        guard let snapshot = try? await client.assistantProfiles(endpoint: endpoint, token: token) else { return }
-        guard routeIsolationEnabled else { return }
-        let ids = Set(snapshot.profiles.map(\.id))
-        guard ids.count == snapshot.profiles.count else { return }
+        let current = generation
+        guard let snapshot = try? await client.assistantProfiles(endpoint: endpoint, token: token),
+              current == generation, routeIsolationEnabled else { return }
+        _ = applyProfiles(snapshot)
+    }
+
+    private var appliedProfileRevision: Int64?
+
+    private func applyProfiles(_ snapshot: AssistantProfilesSnapshot) -> Bool {
+        guard snapshot.revision >= (appliedProfileRevision ?? 0),
+              snapshot.validIdentities(required: AssistantStore.protectedAssistantIDs,
+                                       builtIns: AssistantStore.builtIn.map { ($0.id, $0.name) })
+        else { return false }
+        appliedProfileRevision = snapshot.revision
         assistantStore.adoptServerProfiles(snapshot.profiles)
         invalidateTranscriptCache()
         verifiedRouteNamesByID = Dictionary(uniqueKeysWithValues:
-            snapshot.profiles.map { ($0.id, $0.routeName) })
+            snapshot.profiles.filter { !$0.deleted }.map { ($0.id, $0.routeName) })
         if let selected = selectedAssistantID,
-           assistantStore.serverProfile(id: selected)?.deleted == true {
+           selected != Self.unclassifiedHistoryID,
+           !assistantStore.assistants.contains(where: { $0.id == selected }) {
             selectAssistant(nil)
         }
+        return true
     }
 
     static let unclassifiedHistoryID = "unresolved-assistants"
@@ -1491,6 +1491,7 @@ final class AppModel {
         transferRouteAvailable = false
         verifiedRouteNamesByID = [:]
         assistantStore.adoptServerProfiles(nil)
+        appliedProfileRevision = nil
         lastProfileRefresh = nil
         lastFavoritesFetch = nil
         favoriteActions = []
@@ -1602,6 +1603,12 @@ final class AppModel {
                 // Keep the last processed sequence and retry on the next poll.
                 break
             }
+        }
+        guard current == generation else { return }
+        if !routeIsolationEnabled, lastProfileRefresh.map({ Date().timeIntervalSince($0) >= 12 }) ?? true {
+            await configureVerifiedRouting(generation: current)
+            guard current == generation else { return }
+            if routeIsolationEnabled { return }
         }
         if routeIsolationEnabled {
             await refreshServerProfiles()

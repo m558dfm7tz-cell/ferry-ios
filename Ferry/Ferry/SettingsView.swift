@@ -74,6 +74,18 @@ struct SettingsView: View {
                     Text("已保存的电脑")
                 }
 
+                if !model.savedComputers.isEmpty {
+                    Section("电脑控制") {
+                        ForEach(model.savedComputers) { computer in
+                            NavigationLink {
+                                ComputerControlView(computer: computer)
+                            } label: {
+                                Label(computer.name, systemImage: "desktopcomputer")
+                            }
+                        }
+                    }
+                }
+
                 Section {
                     NavigationLink {
                         DeviceManagementView(model: model)
@@ -249,6 +261,18 @@ struct ComputerSwitcherView: View {
                         .accessibilityIdentifier("saved-computer-\(computer.origin)")
                     }
                 }
+                if !model.savedComputers.isEmpty {
+                    Section("电脑控制") {
+                        ForEach(model.savedComputers) { computer in
+                            NavigationLink {
+                                ComputerControlView(computer: computer)
+                            } label: {
+                                Label(computer.name, systemImage: "desktopcomputer")
+                            }
+                        }
+                    }
+                }
+
             }
             .navigationTitle("切换电脑")
             .navigationBarTitleDisplayMode(.inline)

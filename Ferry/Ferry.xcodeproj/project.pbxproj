@@ -35,6 +35,8 @@
 		1A0000000000000000000057 /* OCRView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000047 /* OCRView.swift */; };
 		1A0000000000000000000058 /* DateJumpSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000048 /* DateJumpSheet.swift */; };
 		1A0000000000000000000059 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000049 /* SettingsView.swift */; };
+		B10000000000000000000059 /* ComputerControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000049 /* ComputerControlView.swift */; };
+		B20000000000000000000059 /* PhoneControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000049 /* PhoneControl.swift */; };
 		1A0000000000000000000072 /* DeviceAdmin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000071 /* DeviceAdmin.swift */; };
 		1A0000000000000000000074 /* DeviceManagementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000073 /* DeviceManagementView.swift */; };
 		1A0000000000000000000082 /* FileTypeIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000081 /* FileTypeIcon.swift */; };
@@ -90,6 +92,8 @@
 		1A0000000000000000000047 /* OCRView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000048 /* DateJumpSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateJumpSheet.swift; sourceTree = "<group>"; };
 		1A0000000000000000000049 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B10000000000000000000049 /* ComputerControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComputerControlView.swift; sourceTree = "<group>"; };
+		B20000000000000000000049 /* PhoneControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneControl.swift; sourceTree = "<group>"; };
 		1A0000000000000000000071 /* DeviceAdmin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceAdmin.swift; sourceTree = "<group>"; };
 		1A0000000000000000000073 /* DeviceManagementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceManagementView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000081 /* FileTypeIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTypeIcon.swift; sourceTree = "<group>"; };
@@ -208,6 +212,8 @@
 				1A0000000000000000000047 /* OCRView.swift */,
 				1A0000000000000000000048 /* DateJumpSheet.swift */,
 				1A0000000000000000000049 /* SettingsView.swift */,
+				B10000000000000000000049 /* ComputerControlView.swift */,
+				B20000000000000000000049 /* PhoneControl.swift */,
 				1A0000000000000000000071 /* DeviceAdmin.swift */,
 				1A0000000000000000000073 /* DeviceManagementView.swift */,
 				1A0000000000000000000081 /* FileTypeIcon.swift */,
@@ -394,6 +400,8 @@
 				1A0000000000000000000057 /* OCRView.swift in Sources */,
 				1A0000000000000000000058 /* DateJumpSheet.swift in Sources */,
 				1A0000000000000000000059 /* SettingsView.swift in Sources */,
+				B10000000000000000000059 /* ComputerControlView.swift in Sources */,
+				B20000000000000000000059 /* PhoneControl.swift in Sources */,
 				1A0000000000000000000072 /* DeviceAdmin.swift in Sources */,
 				1A0000000000000000000074 /* DeviceManagementView.swift in Sources */,
 				1A0000000000000000000082 /* FileTypeIcon.swift in Sources */,
@@ -592,7 +600,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Ferry/Ferry.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				DEVELOPMENT_REGION = "zh-Hans";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -623,7 +631,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Ferry/Ferry.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				DEVELOPMENT_REGION = "zh-Hans";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -651,7 +659,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ferry.test.FerryUITests;
@@ -667,7 +675,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ferry.test.FerryUITests;
@@ -686,7 +694,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = FerryShare/FerryShare.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FerryShare/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -708,7 +716,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = FerryShare/FerryShare.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 23;
+				CURRENT_PROJECT_VERSION = 24;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FerryShare/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;

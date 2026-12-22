@@ -383,6 +383,21 @@ struct AssistantProfile: Codable, Sendable, Equatable, Identifiable {
 struct AssistantProfilesSnapshot: Decodable, Sendable {
     let revision: Int64
     let profiles: [AssistantProfile]
+
+    // Only protected routes are mandatory. Older servers also seeded optional assistants.
+    func validIdentities(required: Set<String>, builtIns: [(String, String)]) -> Bool {
+        let ids = Set(profiles.map(\.id))
+        guard ids.count == profiles.count, !ids.contains(""),
+              profiles.allSatisfy({ !$0.routeName.isEmpty }) else { return false }
+        for (id, name) in builtIns {
+            if let profile = profiles.first(where: { $0.id == id }) {
+                guard profile.routeName == name, !required.contains(id) || !profile.deleted else { return false }
+            } else if required.contains(id) {
+                return false
+            }
+        }
+        return true
+    }
 }
 
 struct AssistantProfileResponse: Decodable, Sendable {
