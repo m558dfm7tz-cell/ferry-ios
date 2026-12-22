@@ -17,7 +17,7 @@ jobs:
   # UI tests run as a separate, non-blocking job: the IPA build below does not
   # depend on it, so a flaky simulator/test failure cannot block a release.
   ui-tests:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -47,7 +47,7 @@ jobs:
             CODE_SIGNING_REQUIRED=NO
 
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -67,6 +67,9 @@ jobs:
         run: |
           xcodebuild -version
           xcodebuild -showsdks
+
+      - name: Test assistant profile compatibility
+        run: sh tools/test-phone-profiles.sh
 
       - name: Archive (unsigned)
         run: |
