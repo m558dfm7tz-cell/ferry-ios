@@ -11,6 +11,7 @@ struct TimelineView: View {
     @State private var showSettings = false
     @State private var showSearch = false
     @State private var showDeviceManagement = false
+    @State private var showControls = false
     @State private var showComputerSwitcher = false
     // Bind the selected message and the presentation in one state change.
     // The previous separate Bool / ID could show the grid on first launch.
@@ -238,6 +239,9 @@ struct TimelineView: View {
         }
         .sheet(isPresented: $showSettings) {
             SettingsView(model: model)
+        }
+        .sheet(isPresented: $showControls) {
+            PhoneControlHub(computers: model.savedComputers)
         }
         .sheet(isPresented: $showComputerSwitcher) {
             ComputerSwitcherView(model: model)
@@ -798,15 +802,23 @@ struct TimelineView: View {
                 Button("取消") { exitSelection() }
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             } else {
-                Button { showComputerSwitcher = true } label: {
-                    Image(systemName: connectionIcon.symbol)
-                        .foregroundStyle(connectionIcon.color)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
+                HStack(spacing: 0) {
+                    Button { showControls = true } label: {
+                        Image(systemName: "desktopcomputer")
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("电脑控制")
+                    .accessibilityIdentifier("computer-control-button")
+                    Button { showComputerSwitcher = true } label: {
+                        Image(systemName: connectionIcon.symbol)
+                            .foregroundStyle(connectionIcon.color)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("切换电脑")
+                    .accessibilityIdentifier("computer-switcher-button")
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("切换电脑")
-                .accessibilityIdentifier("computer-switcher-button")
             }
         }
         ToolbarItem(placement: .principal) {
